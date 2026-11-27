@@ -11,8 +11,9 @@
   const VMAX = VS + STEPS - 1;                                   // последнее значение шкалы
   const SUM = T.scoring === 'sum';                              // подсчёт суммой (PHQ-9) или средним
   const root = document.getElementById('test-root');
-  const LS_PROG = 'test_' + T.id + '_progress';
-  const LS_HIST = 'test_' + T.id + '_history';
+  const storageId = T.id + (T.storageVersion ? '_v' + T.storageVersion : '');
+  const LS_PROG = 'test_' + storageId + '_progress';
+  const LS_HIST = 'test_' + storageId + '_history';
 
   let answers = [];
   let idx = 0;
@@ -51,7 +52,8 @@
       '<h2>' + T.title + '</h2>' +
       '<p class="t-desc">' + T.description + '</p>' +
       '<p class="t-meta">' + T.items.length + ' утверждений · примерно ' + T.minutes + ' минут · результат сохраняется в вашем браузере</p>' +
-      '<div class="t-disclaimer">Это скрининговый опросник для самонаблюдения, а не медицинская диагностика. Результат — повод для размышления и разговора со специалистом, а не диагноз.</div>' +
+      '<div class="t-disclaimer">' + (T.disclaimer || 'Это опросник для самонаблюдения, а не медицинская диагностика. Назначение и ограничения конкретной методики указаны в описании. Результат не является диагнозом.') + '</div>' +
+      (T.eligibility ? '<label style="display:block;margin-top:20px;line-height:1.6"><input type="checkbox" id="t-eligible"> ' + esc(T.eligibility) + '</label>' : '') +
       '<div class="t-actions">' +
       (hasProg ? '<button class="t-btn solid" id="t-continue">Продолжить (вопрос ' + (idx + 1) + ')</button>' : '') +
       '<button class="t-btn ' + (hasProg ? '' : 'solid') + '" id="t-start">' + (hasProg ? 'Начать заново' : 'Начать тест') + '</button>' +
@@ -65,6 +67,12 @@
     if (btnS) btnS.onclick = function () { answers = []; idx = 0; clearProgress(); question(); };
     const btnC = document.getElementById('t-continue');
     if (btnC) btnC.onclick = function () { question(); };
+    const eligible = document.getElementById('t-eligible');
+    if (eligible) {
+      const buttons = [btnS, btnC].filter(Boolean);
+      buttons.forEach(function (b) { b.disabled = true; });
+      eligible.onchange = function () { buttons.forEach(function (b) { b.disabled = !eligible.checked; }); };
+    }
     root.querySelectorAll('.t-hist-item').forEach(function (a) {
       a.onclick = function (e) { e.preventDefault(); results(history()[+a.dataset.i], true); };
     });
@@ -79,6 +87,7 @@
       '<div class="t-card">' +
       '<div class="t-progress"><div class="t-progress-bar" style="width:' + pct + '%"></div></div>' +
       '<div class="t-count">' + (idx + 1) + ' / ' + T.items.length + '</div>' +
+      (item.prompt ? '<p class="t-desc">' + esc(item.prompt) + '</p>' : '') +
       '<p class="t-question">' + esc(item.text) + '</p>' +
       (item.opts
         ? '<div class="t-opts-v">' + item.opts.map(function (lab, i) {
@@ -181,6 +190,7 @@
   }
 
   function band(mean, positive, custom, min, max) {
+    if (T.descriptive) return { label: 'без диагностического порога', color: '#c9a26b' };
     const bands = custom ? custom
       : (T.bands ? fitBands(T.bands, min, max)
                  : autoBands(min == null ? (SUM ? 0 : VS) : min, max == null ? VMAX : max));
@@ -192,10 +202,12 @@
   function results(rec, fromHistory) {
     const groups = {};
     rec.scales.forEach(function (s) { (groups[s.group] = groups[s.group] || []).push(s); });
+    const summary = T.summary ? T.summary(rec.answers) : '';
     let html = '<div class="t-card"><h2>Результат · ' + rec.date + '</h2>';
+    if (summary) html += '<p class="t-disclaimer" role="status">' + esc(summary) + '</p>';
     Object.keys(groups).forEach(function (g) {
       if (g) html += '<h3 class="t-group">' + g + '</h3>';
-      groups[g].sort(function (a, b) { return b.mean - a.mean; });
+      if (!T.preserveScaleOrder) groups[g].sort(function (a, b) { return b.mean - a.mean; });
       groups[g].forEach(function (s) {
         const bd = band(s.mean, s.positive, s.bands, s.min, s.max);
         const w = Math.round((s.mean - s.min) / (s.max - s.min) * 100);
@@ -218,11 +230,17 @@
     document.getElementById('t-again').onclick = function () { answers = []; idx = 0; startScreen(); };
     document.getElementById('t-download').onclick = function () {
       let txt = T.title + '\r\nДата: ' + rec.date + '\r\nСайт: https://drbaskov.ru\r\n\r\n';
+      if (summary) txt += summary + '\r\n\r\n';
       rec.scales.forEach(function (s) {
         const v = SUM ? (s.mean + ' из ' + s.max) : s.mean.toFixed(2);
         txt += (s.group ? '[' + s.group + '] ' : '') + s.name + ': ' + v + ' (' + band(s.mean, s.positive, s.bands, s.min, s.max).label + ')\r\n';
       });
-      txt += '\r\nЭто скрининговая самодиагностика, не медицинский диагноз.\r\n';
+      const plain = function (html) { const d = document.createElement('div'); d.innerHTML = html; return d.textContent || ''; };
+      if (T.flags) T.flags.forEach(function (f) {
+        const a = rec.answers[f.item - 1];
+        if (a != null && a >= f.min) txt += '\r\n' + plain(f.html) + '\r\n';
+      });
+      txt += '\r\n' + plain(T.resultNote || '') + '\r\nРезультат опросника не является медицинским диагнозом.\r\n';
       const blob = new Blob(['﻿' + txt], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
