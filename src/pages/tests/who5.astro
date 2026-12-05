@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Психологическое благополучие — WHO-5 — Владислав Басков" description="Пять вопросов о самочувствии за две недели. Индекс WHO-5 от 0 до 100 с пояснением результата.">
+  <div class="page-head wrap questionnaire-head">
+    <div class="eyebrow"><a href="/tests/">← Психологические тесты</a></div>
+    <h2 class="title">Психологическое благополучие — WHO-5</h2>
+  </div>
+  <div class="wrap questionnaire" style="padding-bottom:96px">
+    <div id="test-root"></div>
+
+    <p class="sub" style="margin-top:32px;font-size:13.5px">WHO-5: World Health Organization (2024). Русский перевод варианта 1999 года, размещённый ВОЗ; © Psychiatric Research Unit, WHO Collaborating Centre in Mental Health. Русский перевод создан до передачи авторских прав ВОЗ в 2024 году. ВОЗ не отвечает за его точность. Источник: The World Health Organization-Five Well-Being Index (WHO-5), Russian translation.</p>
+    <p class="sub">Дополнительно: <a href="/tests/phq9/">депрессивные симптомы — PHQ-9</a> · <a href="/tests/pss10/">воспринимаемый стресс — PSS-10</a>.</p>
+    <noscript><p>Для прохождения включите JavaScript. Обсудить результат можно <a href="/#contact">на консультации</a>.</p></noscript>
+  </div>
+  <script is:inline>
+window.TEST_CONFIG = {
+  "id": "who5",
+  "storageVersion": 1,
+  "title": "Психологическое благополучие — WHO-5",
+  "minutes": "1–2",
+  "scoring": "sum",
+  "valueStart": 0,
+  "descriptive": false,
+  "description": "Отметьте, насколько часто каждое утверждение отражало Ваше самочувствие в последние две недели. Более высокие баллы означают лучшее самочувствие.",
+  "eligibility": "Мне 18 лет или больше. Я отвечаю о себе.",
+  "disclaimer": "Опросник помогает оценить переживания и подготовиться к консультации. Результат не является диагнозом. Ответы и результаты сохраняются только в вашем браузере; врач их не получает.",
+  "scaleLabels": [
+    "Никогда",
+    "Некоторое время",
+    "Менее половины времени",
+    "Более половины времени",
+    "Большую часть времени",
+    "Всё время"
+  ],
+  "scales": {
+    "total": {
+      "name": "Индекс благополучия WHO-5",
+      "items": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "positive": true,
+      "bands": [
+        {
+          "max": 50,
+          "label": "сниженное благополучие: нужна дополнительная оценка",
+          "color": "#d98e4a"
+        },
+        {
+          "max": 101,
+          "label": "выше порога дополнительной оценки",
+          "color": "#7fb069"
+        }
+      ]
+    }
+  },
+  "resultNote": "Индекс равен сумме пяти ответов (0–25), умноженной на 4: итог от 0 до 100. Это индекс самочувствия, а не процент здоровья. Результат ниже 50 служит поводом подробнее оценить состояние, в том числе возможные депрессивные симптомы. Он не означает установленную депрессию; результат от 50 также не исключает расстройство. При стойком ухудшении самочувствия обсудите его со специалистом.",
+  "items": [
+    {
+      "n": 1,
+      "text": "Я чувствую себя бодрой(-ым) и в хорошем настроении."
+    },
+    {
+      "n": 2,
+      "text": "Я чувствую себя спокойной(-ым) и раскованной(-ым)."
+    },
+    {
+      "n": 3,
+      "text": "Я чувствую себя активной(-ым) и энергичной(-ым)."
+    },
+    {
+      "n": 4,
+      "text": "Я просыпаюсь и чувствую себя свежей(-им) и отдохнувшей(-им)."
+    },
+    {
+      "n": 5,
+      "text": "Каждый день со мной происходят вещи, представляющие для меня интерес."
+    }
+  ],
+  "valueMap": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  summary: function(a) { const raw=a.reduce((s,n)=>s+n,0); return 'Сумма ответов: '+raw+' из 25. Индекс WHO-5: '+(raw*4)+' из 100. Более высокий результат означает лучшее самочувствие.'; }
+};
+  </script>
+  <script is:inline src="/test-engine.js"></script>
+</Base>
+<style>
+  .questionnaire-head { padding-left:24px; padding-right:24px; }
+  .questionnaire-head a { color:inherit; text-decoration:none; }
+  .questionnaire a { color:var(--gold); }
+  .questionnaire :global(.t-scale) { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .questionnaire :global(.t-opt) { min-height:76px; }
+  .questionnaire :global(.t-opt-v span) { min-width:0; overflow-wrap:anywhere; }
+  .questionnaire :global(.t-res-head) { flex-wrap:wrap; gap:8px; }
+  .questionnaire :global(.t-res-val) { white-space:normal; }
+  .portion-table { width:100%; border-collapse:collapse; margin:16px 0; }
+  .portion-table th, .portion-table td { text-align:left; padding:10px; border-bottom:1px solid var(--gold); }
+  @media(max-width:600px) { .questionnaire :global(.t-scale) { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>

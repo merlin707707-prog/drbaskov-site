@@ -23,16 +23,16 @@ function runtime(t, source=current) {
  vm.runInContext(exposed,ctx); return ctx.window.api;
 }
 const files=fs.readdirSync(dir).filter(f=>f.endsWith('.astro')&&f!=='index.astro').map(f=>f.slice(0,-6));
-assert.equal(files.length,46);
+assert.equal(files.length,52);
 const listed=[...index.matchAll(/href: '\/tests\/([^/]+)\//g)].map(m=>m[1]);
 assert.equal(new Set(listed).size,files.length);
 for(const file of files) {
  assert(listed.includes(file),file+' is missing from catalog');
  const t=config(file),api=runtime(t),start=t.valueStart??1;
- const maxFor=it=>start+(it.opts||t.scaleLabels).length-1;
+ const maxFor=it=>it.values ? Math.max(...it.values) : start+(it.opts||t.scaleLabels).length-1;
  for(const sc of Object.values(t.scales)) for(const n of sc.items)assert(n>=1&&n<=t.items.length,file+' invalid item');
  for(const mode of ['min','max','mixed']) {
-  const a=t.items.map((it,i)=>mode==='min'?start:mode==='max'?maxFor(it):start+i%(maxFor(it)-start+1));
+  const a=t.items.map((it,i)=>mode==='min'?start:mode==='max'?maxFor(it):it.values?it.values[i%it.values.length]:start+i%(maxFor(it)-start+1));
   for(const s of api.score(a)) {
    assert(Number.isFinite(s.mean),file+' NaN');assert(s.mean>=s.min&&s.mean<=s.max,file+' score range');
   }
@@ -117,5 +117,55 @@ for(const [t,api,max] of [[peg,pa,10],[pcs,pc,4],[pseq,ps,6]]) {
  assert(t.descriptive);assert(t.eligibility);assert.equal(t.storageVersion,1);
  for(const s of api.score(Array(t.items.length).fill(max)))assert.match(api.band(s.mean,s.positive,s.bands,s.min,s.max).label,/без диагностического/);
 }
-console.log('PASS: 46 configurations; regression checks for 43 existing tests; PEG mean and rounding; PCS total and item-to-subscale mapping; PSEQ direction and range; MSI, DERS, ITQ, grief/attachment checks.');
+const shai=config('shai'),sh=runtime(shai);
+assert.equal(shai.items.length,18);
+for(const it of shai.items)assert.equal(it.opts.length,4);
+assert.deepEqual(Array.from(sh.score(Array(18).fill(3)),s=>s.mean),[54,42,12]);
+assert.deepEqual(Array.from(sh.score(Array(18).fill(0)),s=>s.mean),[0,0,0]);
+const spin=config('spin'),sp=runtime(spin);
+assert.equal(spin.items.length,17);
+assert.equal(sp.score(Array(17).fill(4))[0].mean,68);
+assert.equal(sp.score(Array(17).fill(0))[0].mean,0);
+assert.equal(sp.score(Array(17).fill(2))[0].mean,34);
+const who=config('who5'),wh=runtime(who);
+assert.equal(who.items.length,5);
+for(const [answers,total] of [[Array(5).fill(0),0],[Array(5).fill(5),100],[[1,2,3,4,5],60],[[2,2,2,3,3],48],[[2,2,3,3,3],52]]){
+ const s=wh.score(answers)[0];assert.equal(s.mean,total);assert.equal(s.max,100);assert(s.positive);
+ assert.match(wh.band(s.mean,s.positive,s.bands,s.min,s.max).label,total<50?/сниженное/:/выше порога/);
+ assert.match(who.summary(answers),new RegExp(total+' из 100'));
+}
+const pss=config('pss10'),pp=runtime(pss);
+const tsk=config('tsk17'),tk=runtime(tsk);
+assert.deepEqual(Array.from(pss.reverse),[4,5,7,8]);
+assert.deepEqual(Array.from(tsk.reverse),[4,8,12,16]);
+for(const [t,api,low,high,reverse,min,max] of [[pss,pp,0,4,[4,5,7,8],0,40],[tsk,tk,1,4,[4,8,12,16],17,68]]) {
+ const a=t.items.map((_,i)=>reverse.includes(i+1)?high:low);
+ assert.equal(api.score(a)[0].mean,min);
+ assert.equal(api.score(a.map(v=>low+high-v))[0].mean,max);
+ for(let i=0;i<a.length;i++){
+  const b=a.slice();b[i]+=reverse.includes(i+1)?-1:1;
+  assert.equal(api.score(b)[0].mean,min+1,t.id+' independent reverse key item '+(i+1));
+ }
+}
+const audit=config('rus-audit'),au=runtime(audit);
+assert.equal(audit.items.length,10);
+for(const n of [8,9])assert.deepEqual(Array.from(audit.items[n].values),[0,2,4]);
+assert.equal(au.score(Array(10).fill(4))[0].mean,40);
+assert.equal(au.score(Array(10).fill(0))[0].mean,0);
+for(const [n,w,m] of [[4,'I','I'],[5,'II','I'],[8,'II','I'],[9,'II','II'],[10,'III','II'],[11,'IV','II'],[13,'IV','II'],[14,'IV','III'],[16,'IV','III'],[17,'IV','IV']]) {
+ const a=Array(10).fill(0);let remaining=n;
+ for(let i=0;i<8;i++){a[i]=Math.min(4,remaining);remaining-=a[i];}
+ assert.equal(au.score(a)[0].mean,n);
+ const summary=audit.summary(a);
+ assert.match(summary,new RegExp('Для женщин: зона '+w+' —'));
+ assert.match(summary,new RegExp('Для мужчин: зона '+m+' —'));
+}
+for(const n of [8,9])for(const value of [0,2,4]){
+ const a=Array(10).fill(0);a[n]=value;assert.equal(au.score(a)[0].mean,value);
+}
+assert.match(audit.items[7].text,/вспомнить/,'RUS-AUDIT item 8 must not duplicate guilt item 7');
+assert.match(audit.items[2].text,/24 часов/);
+assert.equal(audit.flags[0].item,6);
+for(const t of [shai,spin,pss,tsk,audit])assert(t.descriptive);
+console.log('PASS: 52 configurations; existing scoring regression; SHAI 18/14/4; SPIN 0–68; WHO-5 conversion and 48/52 boundary; PSS and TSK independently verified reverse keys; RUS-AUDIT 0/2/4 values and sex-specific boundaries; existing PEG/PCS/PSEQ/MSI/DERS/ITQ checks.');
 

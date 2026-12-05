@@ -91,7 +91,7 @@
       '<p class="t-question">' + esc(item.text) + '</p>' +
       (item.opts
         ? '<div class="t-opts-v">' + item.opts.map(function (lab, i) {
-            const v = VS + i;
+            const v = item.values ? item.values[i] : VS + i;
             const sel = answers[idx] === v ? ' selected' : '';
             return '<button class="t-opt-v' + sel + '" data-v="' + v + '"><b>' + v + '</b><span>' + esc(lab) + '</span></button>';
           }).join('') + '</div>'
