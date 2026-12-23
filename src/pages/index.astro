@@ -99,7 +99,7 @@ import Base from '../layouts/Base.astro';
     <div class="steps">
       <div class="step"><h3>Первая встреча</h3><p>Знакомство, ваш запрос, моя оценка состояния. Решаем, подходим ли друг другу.</p></div>
       <div class="step"><h3>План терапии</h3><p>Подбираю методы и формат под ваш запрос, обозначаем цели и ориентиры.</p></div>
-      <div class="step"><h3>Регулярные сессии</h3><p>Встречи раз в неделю, 50 минут — очно в Москве или по видеосвязи.</p></div>
+      <div class="step"><h3>Регулярные сессии</h3><p>Обычно встречаемся раз в неделю по 50 минут. Частоту и длительность встреч подбираем вместе.</p></div>
       <div class="step"><h3>Результат</h3><p>Отслеживаем изменения, завершаем работу, когда цели достигнуты.</p></div>
     </div>
   </div>
@@ -149,21 +149,38 @@ import Base from '../layouts/Base.astro';
   <div class="wrap">
     <div class="eyebrow">Стоимость</div>
     <h2 class="title">Форматы и цены</h2>
+    <p class="p-duration">Один терапевтический час — 50 минут. Столько длится и первая консультация, и обычная сессия.</p>
     <div class="p-cards">
       <div class="p-card featured">
-        <div class="kind">Очно · Москва</div>
-        <div class="price">4 500 – 6 000 ₽</div>
-        <div class="per">первичная консультация или сессия · 50 минут · зависит от места и времени приёма</div>
-        <ul><li>м. Китай-город — Маросейка, 9/2</li><li>м. Ховрино</li><li>Точная стоимость уточняется при записи</li></ul>
-        <a class="btn solid" href="#contact">Записаться</a>
+        <h3 class="kind">Очно · Москва</h3>
+        <div class="price">5 000–7 000 ₽</div>
+        <p>У метро «Китай-город» (Маросейка, 9/2) или «Ховрино». Цена зависит от места и времени приёма. Уточним её при записи.</p>
+        <a class="btn solid" href="#contact" aria-label="Записаться на очный приём">Записаться</a>
       </div>
       <div class="p-card">
-        <div class="kind">Онлайн</div>
-        <div class="price">4 000 ₽</div>
-        <div class="per">первичная консультация или сессия · 50 минут</div>
-        <ul><li>Видеосвязь из любой точки мира</li><li>Та же глубина работы, что и очно</li><li>Удобно при плотном графике</li></ul>
-        <a class="btn" href="#contact">Записаться</a>
+        <h3 class="kind">Онлайн</h3>
+        <div class="price">4 500 ₽</div>
+        <p>Встречаемся по видеосвязи из любой точки мира. Для разговора выберите тихое место, где вас никто не побеспокоит.</p>
+        <a class="btn" href="#contact" aria-label="Записаться на онлайн-сессию">Записаться</a>
       </div>
+    </div>
+    <div class="p-terms">
+      <h3>Когда терапевтический час может стоить меньше</h3>
+      <ul>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 15h2m5 2h2"/></svg>
+          <span>Встречи два раза в&nbsp;неделю или&nbsp;чаще</span>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="8" cy="12" r="6.5"/><circle cx="16" cy="12" r="6.5"/></svg>
+          <span>Сдвоенные сессии</span>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M5 5h14M8 2h8m-7 12 2 2 4-4"/></svg>
+          <span>Абонемент на&nbsp;5 или&nbsp;10&nbsp;сессий</span>
+        </li>
+      </ul>
+      <p>Если вам подходит один из этих вариантов, обсудим стоимость заранее — и&nbsp;для&nbsp;очных встреч, и&nbsp;для&nbsp;онлайн-сессий.</p>
     </div>
   </div>
 </section>
