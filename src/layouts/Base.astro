@@ -5,6 +5,7 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  disableAnalytics?: boolean;
 }
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
 const { title, description = 'Владислав Басков — врач-психотерапевт. КПТ и схематерапия, юнгианский анализ, гипнотерапия. Приём в Москве и онлайн.', image } = Astro.props;
@@ -278,6 +279,7 @@ const schema = {
   </script>
 
   <!-- Yandex.Metrika counter -->
+  {!Astro.props.disableAnalytics && <Fragment>
   <script is:inline type="text/javascript">
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
     m[i].l=1*new Date();
@@ -340,5 +342,6 @@ const schema = {
       }
     })();
   </script>
+  </Fragment>}
 </body>
 </html>
