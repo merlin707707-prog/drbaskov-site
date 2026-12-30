@@ -1,0 +1,98 @@
+---
+import Values from '../../components/Values.astro';
+---
+<Values title="Жизнь в согласии с ценностями (VLQ)" description="Оцените важность десяти сфер жизни и то, насколько поступки за последние семь дней соответствовали Вашим ценностям. Опросник VLQ с индивидуальным профилем." href="/tests/values/" other="Мои жизненные ценности">
+  <p>Valued Living Questionnaire (VLQ). K. G. Wilson, E. K. Sandoz, J. Kitchens, M. Roberts, 2010.
+    <a href="https://contextualscience.org/sites/default/files/VLQ%20manuscript%20Wilson%20Sandoz%20et%20al.pdf#page=33">Оригинал опросника</a> ·
+    <a href="https://contextualscience.org/sites/default/files/VLQ%20working%20manual%20v1-15-08.pdf">Руководство по подсчёту</a>.</p>
+  <p>Рабочий перевод для сайта. Отдельная проверка русской версии не проводилась. Вопросы для размышления после результата добавлены автором сайта.</p>
+  <p><a href="/tests/pvq-rr/">Ценностный профиль личности по Шварцу</a></p>
+</Values>
+<script>
+const domains = [
+  'Отношения с родными (кроме партнёра и собственных детей)',
+  'Брак, партнёрство и близкие отношения',
+  'Родительство',
+  'Дружба и общение',
+  'Работа',
+  'Образование и обучение',
+  'Отдых и досуг',
+  'Духовная жизнь',
+  'Гражданское участие и жизнь сообщества',
+  'Физическое благополучие'
+];
+const root = document.querySelector<HTMLElement>('#exercise')!;
+const answers = [new Map<number, number>(), new Map<number, number>()];
+let page = 0;
+const back = '<button type="button" data-back>Назад</button>';
+
+function questions() {
+  const first = page === 0;
+  const options = Array.from({length:10}, (_,i)=>i+1);
+  root.innerHTML = `
+    <b>Часть ${page+1} из 2 · ${first?'20 оценок · около 5 минут':'последние 7 дней'}</b>
+    <h2>${first?'Насколько важна для Вас каждая сфера жизни?':'Насколько Ваши поступки соответствовали Вашим ценностям?'}</h2>
+    <p>${first?'Сначала оцените, что лично для Вас важно, независимо от того, сколько времени Вы этому уделяете. Во второй части Вы сможете вспомнить, как прошла неделя.':'Вспомните конкретные поступки за последние семь дней. Насколько в каждой сфере Вы действовали так, как считаете для себя важным? Оценивайте свои действия, даже если результат зависел от других людей.'}</p>
+    <div class="panel">${first?'1 — совсем не важно для меня. 10 — чрезвычайно важно.':'1 — поступки совсем не соответствовали моим ценностям. 10 — полностью соответствовали.'}
+      <p>Если оценить сферу невозможно, выберите «Пропустить». Вы увидите профиль по заполненным парам. Общий балл рассчитывается только при всех 20 числовых ответах.</p>
+      <small>Рабочий перевод VLQ для самоанализа. Опросник не устанавливает диагноз.</small>
+    </div>
+    <form>${domains.map((name,i)=>`<label class="row"><span style="flex:1 1 270px">${i+1}. ${name}</span>
+      <select required name="d${i}" data-index="${i}"><option value="">Оценка</option>
+      ${[...options,0].map(n=>`<option value="${n}" ${answers[page].get(i)===n?'selected':''}>${n || 'Пропустить'}</option>`).join('')}</select>
+    </label>`).join('')}
+    <div class="actions">${first?'':back}<button class="primary">${first?'Перейти ко второй части':'Посмотреть результат'}</button>
+    <small aria-live="polite"></small></div></form>`;
+  const form = root.querySelector('form')!;
+  const counter = form.querySelector('small')!;
+  const count = ()=>counter.textContent = 'Заполнено ' + answers[page].size + ' из 10';
+  count();
+  form.onchange = event=>{
+    const el = event.target as HTMLSelectElement;
+    const i = Number(el.dataset.index);
+    if(el.value==='') answers[page].delete(i);
+    else answers[page].set(i, Number(el.value));
+    count();
+  };
+  form.onsubmit = event=>{
+    event.preventDefault();
+    if(answers[page].size===10) show(page+1);
+  };
+}
+function result() {
+  const rows = domains.map((name,i)=>({name, importance:answers[0].get(i)!, consistency:answers[1].get(i)!}));
+  const full = rows.filter(r=>r.importance && r.consistency);
+  const score = full.length===10 ? full.reduce((sum,r)=>sum+r.importance*r.consistency,0)/10 : null;
+  const high = Math.max(...full.map(r=>r.importance));
+  const lead = full.filter(r=>r.importance===high);
+  const bar = (label:string,n:number,color:string)=>`
+    <div class="row"><span>${label}</span><b>${n?n+' / 10':'Пропуск'}</b></div>
+    <div class="track"><span style="width:${n*10}%;background:${color}"></span></div>`;
+  root.innerHTML = `<b>VLQ · ${new Date().toLocaleDateString('ru-RU')} · последние 7 дней</b>
+    <div class="panel"><h2>${score===null?'Неполный профиль': 'Общий балл VLQ · '+score.toFixed(1).replace('.',',')+' из 100'}</h2>
+    <p>${score===null?'Полных пар оценок — '+full.length+' из 10. Пропуски не заменяются нулём. Для общего балла вернитесь к вопросам и заполните пропуски, если это возможно.':'Для каждой сферы важность умножается на соответствие поступков ценностям. Общий балл — среднее этих десяти произведений. На него влияют обе оценки. Это не процент и не оценка успешности.'}</p>
+    <p>Если какая-то сфера для Вас малозначима, её вклад будет небольшим даже при полном соответствии поступков. Смотрите на отдельные пары оценок. Диагностических порогов здесь нет.</p></div>
+    ${lead.length===1?`<p>Среди заполненных пар на первом месте по важности — «${lead[0].name}». Важность — ${high} из 10, соответствие поступков — ${lead[0].consistency} из 10.</p>`:''}
+    ${rows.map((r,i)=>`<div class="score"><strong>${i+1}. ${r.name}</strong>
+      ${bar('Важность',r.importance,'var(--gold)')}${bar('Поступки за неделю',r.consistency,'#629c96')}</div>`).join('')}
+    <div class="panel"><h2>Что взять с собой в следующую неделю</h2>
+    <p>В какой сфере Вы поступили так, как хотели? Что Вам помогло?</p>
+    <p>Выберите одну важную сферу, где хотелось бы действовать иначе. Что было в Вашей власти, а что зависело от обстоятельств? Какой небольшой шаг Вы готовы сделать и когда?</p></div>
+    <small>VLQ · Wilson и соавт., 2010. Рабочий русский перевод для самоанализа.</small>
+    <div class="actions"><button class="primary" data-print>Печать / Сохранить PDF</button>${back}<button data-reset>Пройти заново</button></div>`;
+}
+function show(next:number) {
+  page=next;
+  if(page===2) result(); else questions();
+  root.focus({preventScroll:true});
+  root.scrollIntoView({behavior:'instant'});
+}
+root.onclick = event=>{
+  const button = (event.target as Element).closest('button');
+  if(!button) return;
+  if(button.hasAttribute('data-print')) window.print();
+  if(button.hasAttribute('data-back')) show(page-1);
+  if(button.hasAttribute('data-reset')) { answers.forEach(a=>a.clear()); show(0); }
+};
+questions();
+</script>
