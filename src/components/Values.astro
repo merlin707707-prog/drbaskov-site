@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+const {title,description,href,other}=Astro.props;
+---
+<Base title={title+' — Владислав Басков'} description={description} disableAnalytics>
+  <main class="wrap values">
+    <a class="eyebrow screen" href="/tests/">← Психологические тесты</a>
+    <h1>{title}</h1>
+    <div id="exercise" tabindex="-1"></div>
+    <noscript>Для прохождения включите JavaScript в браузере.</noscript>
+    <aside class="screen">
+      <p>Ответы остаются на этой странице до её перезагрузки. Аналитика отключена.</p>
+      <slot />
+      <p>Ещё по теме · <a href={href}>{other}</a></p>
+    </aside>
+  </main>
+</Base>
+<style is:global>
+.values{max-width:820px;padding:118px 20px 70px}
+.values h1{font-size:clamp(36px,6vw,58px);margin:18px 0 30px}
+.values h2{font-size:clamp(28px,4vw,36px);margin:15px 0}
+.values a,.values strong,.values b{color:var(--gold)}
+.values p{margin:12px 0}
+.values aside,.values small{color:var(--ink-dim);font-size:14px}
+.values aside{margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+#exercise{outline:none;scroll-margin-top:86px}
+.values .panel{border:1px solid var(--line);background:var(--bg-2);border-radius:16px;padding:clamp(16px,4vw,32px);margin:16px 0}
+.values .row,.values .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.values .row{justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.values .actions{margin-top:18px}
+.values button,.values select,.values textarea{background:var(--bg-2);color:var(--ink);border:1px solid var(--gold);border-radius:9px;padding:11px 15px;font:inherit;font-weight:500;line-height:1.45;min-height:46px;max-width:100%}
+.values button,.values select{cursor:pointer}
+.values button:disabled{opacity:.4;cursor:default}
+.values button:hover:enabled,.values button[aria-pressed=true],.values .primary{background:var(--gold);color:var(--bg)}
+.values button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.values .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:10px}
+.values .options button{text-align:left}
+.values progress,.values textarea{display:block;width:100%;margin:12px 0;accent-color:var(--gold)}
+.values progress{height:8px}
+.values .track{height:8px;background:var(--bg-3);border-radius:6px;position:relative;margin:6px 0 14px}
+.values .track span{position:absolute;height:100%;background:var(--gold);border-radius:6px}
+.values .axis:after{content:'';position:absolute;left:50%;top:-3px;height:14px;border-left:1px solid var(--ink-dim)}
+.values .score{padding:9px 0;break-inside:avoid}
+.values .score .row{border:0;padding:0}
+.values .score small{display:block}
+@media print{
+ body:has(.values)>*:not(.values),.values .screen,.values button{display:none!important}
+ .values{padding:0;max-width:none;font:11pt/1.35 Arial;--ink:#111;--ink-dim:#444;--gold:#724710;--bg-2:white;--bg-3:#eee}
+ body:has(.values){background:white;color:black}
+ .values .track{print-color-adjust:exact}
+ .values h1{font-size:24pt}.values h2{font-size:17pt}.values .panel{padding:8px;break-inside:avoid}
+}
+</style>

@@ -1,0 +1,177 @@
+---
+import Values from '../../components/Values.astro';
+---
+<Values title="Мои жизненные ценности" description="Выберите пять главных ценностей из 80 карточек, сопоставьте их с поступками за неделю и наметьте следующий шаг." href="/tests/pvq-rr/" other="Ценностный профиль личности по Шварцу">
+  <p>Авторская подборка по мотивам <a href="https://www.guilford.com/add/miller11_old/pers_val.pdf">Personal Values Card Sort</a> (W. R. Miller, J. C’de Baca, D. B. Matthews, P. L. Wilbourne, 2001). Завершающая часть опирается на работу с ценностями в терапии принятия и ответственности (ACT).</p>
+</Values>
+<script>
+const cards=`Свобода|Выбирать, как мне жить
+Семья|Поддерживать связь с родными
+Любознательность|Разбираться в незнакомом
+Безопасность|Защищать себя от опасности
+Честность|Говорить правду и не скрывать существенного
+Творчество|Создавать то, чего ещё не было
+Близость|Делиться с другим тем, что действительно волнует
+Достаток|Иметь средства для желаемой жизни
+Признание|Видеть, что другие ценят мой вклад
+Здоровье|Заботиться о теле и самочувствии
+Справедливость|Добиваться равного отношения к людям
+Приключения|Отправляться навстречу неизвестному
+Верность|Хранить преданность людям и обязательствам
+Покой|Оставлять в жизни место тишине
+Мастерство|Совершенствоваться в своём деле
+Дружба|Быть рядом с друзьями и разделять их интересы
+Влияние|Участвовать в решениях, от которых многое зависит
+Красота|Замечать и создавать прекрасное
+Вера|Строить жизнь в согласии с духовными убеждениями
+Независимость|Справляться своими силами
+Забота|Замечать, когда другому нужна помощь
+Удовольствие|Наслаждаться приятными моментами
+Порядок|Организовывать пространство и дела
+Смелость|Действовать, даже когда страшно
+Любовь|Выражать нежность и привязанность
+Развитие|Расширять свои возможности
+Стабильность|Сохранять предсказуемый уклад
+Щедрость|Делиться временем, силами и средствами
+Самоуважение|Относиться к себе с достоинством
+Игра|Делать что-то ради самого процесса
+Ответственность|Признавать последствия своих решений
+Природа|Быть в контакте с живым миром
+Принадлежность|Чувствовать себя частью сообщества
+Амбициозность|Ставить перед собой трудные цели
+Прощение|Давать себе и другим шанс после ошибки
+Уединение|Проводить время наедине с собой
+Сотрудничество|Делать общее дело вместе
+Чувственность|Быть внимательным к телесным ощущениям
+Традиции|Сохранять обычаи, которые мне дороги
+Гибкость|Пересматривать решения при переменах
+Родительство|Участвовать в жизни и взрослении детей
+Компетентность|Знать своё дело и решать сложные задачи
+Открытость|Быть готовым услышать другую точку зрения
+Экономность|Бережно распоряжаться ресурсами
+Сострадание|Откликаться на чужую боль
+Соперничество|Испытывать свои силы в соревновании
+Юмор|Находить смешное даже в непростой ситуации
+Надёжность|Выполнять то, что обещаю
+Подлинность|Быть собой в отношениях с людьми
+Комфорт|Создавать удобные условия для жизни
+Мудрость|Учитывать опыт и отдалённые последствия
+Служение|Посвящать силы делу, которое больше меня
+Сексуальность|Выражать своё желание в отношениях по взаимному согласию
+Дисциплина|Держаться выбранного курса
+Миролюбие|Искать мирные способы разрешать споры
+Спонтанность|Оставлять место неожиданным решениям
+Благодарность|Замечать хорошее и говорить об этом
+Лидерство|Брать на себя руководство общим делом
+Простота|Обходиться малым и избегать лишнего
+Равенство|Отстаивать равные права и возможности
+Самопознание|Разбираться в собственных мотивах
+Оптимизм|Замечать возможности для лучшего
+Настойчивость|Продолжать после неудачи
+Уважение|Считаться с достоинством другого человека
+Новизна|Вносить разнообразие в привычную жизнь
+Забота о себе|Откликаться на свои нужды
+Скромность|Спокойно обходиться без внимания к своим заслугам
+Профессиональный успех|Продвигаться в профессии
+Принятие|Признавать то, что сейчас невозможно изменить
+Экологичность|Уменьшать вред окружающей среде
+Границы|Определять, какое обращение со мной допустимо
+Обучение других|Передавать свои знания и опыт
+Осознанность|Уделять внимание текущему моменту
+Точность|Быть внимательным к деталям
+Взаимность|И давать, и принимать поддержку
+Отдых|Вовремя восстанавливать силы
+Смысл|Понимать, ради чего я действую
+Статус|Занимать уважаемое положение в обществе
+Терпение|Давать событиям и людям время
+Самореализация|Находить применение своим способностям`.split('\n').map(s=>s.split('|'));
+const root=document.querySelector<HTMLElement>('#exercise')!;
+let step=-1, shortlist:number[]=[], five:number[]=[], plan='';
+const bins:number[]=[], ratings:Record<number,string[]>={};
+const groups=['Очень важно','Важно','Сейчас второстепенно'];
+const button=(action:string,label:string,disabled=false,primary=false)=>`<button data-action="${action}" ${disabled?'disabled':''} class="${primary?'primary':''}">${label}</button>`;
+const back=button('back','Назад');
+const actions=(s:string)=>'<div class="actions">'+s+'</div>';
+const complete=()=>five.every(id=>ratings[id]?.[0] && ratings[id]?.[1]);
+function render(){
+ let html='';
+ if(step===-1)html=`<b>80 карточек · около 15 минут</b><h2>Что хочется сохранить, даже когда на всё не хватает времени?</h2>
+ <p>Разложите карточки по трём стопкам. Представьте, что о Вашем выборе никто не узнает. Насколько лично Вам это важно сейчас? Сколько времени Вы этому уделяете, оценим позже.</p>
+ <p>Затем Вы выберете десять ценностей, расставите по порядку пять главных и сравните их с поступками за последние семь дней.</p>
+ <p>Это упражнение для размышления. Здесь нет норм, диагнозов и правильных ответов.</p>${button('next','Начать сортировку',false,true)}`;
+ else if(step<80){
+ const [name,desc]=cards[step];
+ html=`<b>Карточка ${step+1} из 80</b><progress max="80" value="${step}" aria-label="Разобрано"></progress>
+ <div class="panel"><h2>${name}</h2><p>${desc}</p></div>
+ <div class="options">${groups.map((g,j)=>`<button data-action="bin:${j}" aria-pressed="${bins[step]===j}">${g}</button>`).join('')}</div>
+ ${actions(back+(bins[step]!==undefined?button('next','Далее'):''))}`;
+ }else if(step<=81){
+ const first=step===80, selected=first?shortlist:five, limit=first?10:5;
+ const list=(ids:number[])=>ids.map(id=>`<button aria-pressed="${selected.includes(id)}" data-action="pick:${id}" ${selected.length===limit&&!selected.includes(id)?'disabled':''}>${cards[id][0]}</button>`).join('');
+ html=`<h2>Выберите ${first?'десять ценностей':'пять из десяти'}</h2>
+ <p>Если бы на этой неделе удалось уделить внимание только этим ценностям, какие Вы бы оставили? Повторное нажатие снимает выбор.</p>
+ <b aria-live="polite">Выбрано ${selected.length} из ${limit}</b>
+ ${first?groups.map((g,j)=>{const ids=cards.map((_,i)=>i).filter(i=>bins[i]===j);return ids.length?`<p>${g} · ${ids.length}</p><div class="options">${list(ids)}</div>`:''}).join(''):'<div class="options">'+list(shortlist)+'</div>'}
+ ${actions(back+button('next',first?'Выбрать пять':'Расставить по порядку',selected.length!==limit,true))}`;
+ }else if(step===82){
+ html='<h2>Что сейчас на первом месте?</h2><p>Переместите ценности стрелками. Сравните соседние пары. Если времени хватит только на одну из двух, какую выберете?</p>'+five.map((id,j)=>`<div class="row"><strong>${j+1}. ${cards[id][0]}</strong><div><button aria-label="Поднять · ${cards[id][0]}" data-action="up:${j}" ${j===0?'disabled':''}>↑</button> <button aria-label="Опустить · ${cards[id][0]}" data-action="down:${j}" ${j===4?'disabled':''}>↓</button></div></div>`).join('')+actions(back+button('next','Сопоставить с поступками',false,true));
+ }else if(step===83){
+ html='<b>Практика ACT</b><h2>Как прошли последние семь дней?</h2><p>Оцените важность от 0 (совсем не важно) до 10 (крайне важно). Затем оцените, насколько Ваши поступки за неделю соответствовали этой ценности, от 0 (совсем не соответствовали) до 10 (полностью). Вспомните конкретные ситуации.</p>'+
+ five.map(id=>`<div class="panel"><strong>${cards[id][0]}</strong><p>${cards[id][1]}</p><div class="row">${['Важность','Поступки'].map((l,k)=>`<label>${l} <select data-id="${id}" data-k="${k}" aria-label="${cards[id][0]} · ${l}"><option value="">—</option>${Array.from({length:11},(_,n)=>`<option ${ratings[id]?.[k]===String(n)?'selected':''}>${n}</option>`).join('')}</select></label>`).join('')}</div></div>`).join('')+actions(back+button('next','Мой результат',!complete(),true));
+ }else{
+ const data=five.map(id=>{const [a,b]=ratings[id].map(Number);return {id,a,b,gap:a-b}});
+ const max=Math.max(...data.map(x=>x.gap));
+ const names=data.filter(x=>x.gap===max).map(x=>cards[x.id][0]).join(', ');
+ const bar=(n:number,c:string)=>`<div class="track"><span style="width:${n*10}%;background:${c}"></span></div>`;
+ html='<h2>Мои пять приоритетов</h2><p>Порядок задан Вами. Разница показывает, на сколько баллов важность превышает оценку поступков за неделю. Отрицательная разница означает, что поступки получили более высокую оценку.</p>'+
+ data.map(({id,a,b,gap},j)=>`<div class="score"><div class="row"><strong>${j+1}. ${cards[id][0]}</strong>Разница ${gap>0?'+':''}${gap}</div>
+ Важность · ${a}/10${bar(a,'var(--gold)')}Поступки · ${b}/10${bar(b,'#629c96')}</div>`).join('')+
+ `<h2>На что обратить внимание</h2><p>${max>0?'Наибольший разрыв — '+names+'. Что мешало поступать так, как Вам хотелось? Учитывайте обстоятельства, усталость и доступную поддержку.':'По всем пяти ценностям оценка поступков достигает или превышает оценку важности. Какое действие Вы хотели бы повторить?'}</p>
+ <p>Вспомните, приходилось ли выбирать между «${cards[five[0]][0]}» и «${cards[five[1]][0]}». Если да, как можно было бы учесть обе ценности? Если они поддерживают друг друга, вспомните пример.</p>
+ <p>Какой выбор остался бы прежним, если бы никто не мог Вас осудить или похвалить?</p>
+ <h2>Мой шаг на ближайшую неделю</h2><label class="screen">Что именно я сделаю и когда?<textarea rows="3" maxlength="700" placeholder="Например, в субботу после завтрака позвоню другу и предложу встретиться."></textarea></label><p id="written" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+ <small>Авторское упражнение по мотивам Personal Values Card Sort и ACT. Разница баллов служит поводом для размышления и не имеет диагностических порогов.</small>`+actions(button('print','Печать / Сохранить PDF',false,true)+back+button('reset','Начать заново'));
+ }
+ root.innerHTML=html;
+ const area=root.querySelector('textarea');
+ if(area){area.value=plan;root.querySelector('#written')!.textContent=plan}
+}
+root.oninput=e=>{
+ const el=e.target as HTMLElement;
+ if(el instanceof HTMLTextAreaElement){plan=el.value;root.querySelector('#written')!.textContent=plan}
+ if(el instanceof HTMLSelectElement){
+ const id=Number(el.dataset.id);
+ (ratings[id]??=['',''])[Number(el.dataset.k)]=el.value;
+ root.querySelector<HTMLButtonElement>('[data-action="next"]')!.disabled=!complete();
+ }
+};
+root.onclick=e=>{
+ const b=(e.target as Element).closest('button');if(!b)return;
+ const [act,num]=b.dataset.action!.split(':'),id=Number(num);
+ let focus='';
+ if(act==='print')return window.print();
+ if(act==='reset'){step=-1;bins.length=0;shortlist=[];five=[];plan='';Object.keys(ratings).forEach(k=>delete ratings[+k])}
+ if(act==='back')step--;
+ if(act==='next')step++;
+ if(act==='bin'){bins[step]=id;step++}
+ if(act==='pick'){
+ const arr=step===80?shortlist:five;
+ if(arr.includes(id)){arr.splice(arr.indexOf(id),1);if(step===80)five=five.filter(v=>v!==id)}
+ else arr.push(id);
+ focus='pick:'+id;
+ }
+ if(act==='up'||act==='down'){
+ const j=id+(act==='up'?-1:1);
+ [five[id],five[j]]=[five[j],five[id]];
+ focus=(j===0?'down':j===4?'up':act)+':'+j;
+ }
+ render();
+ if(focus){root.querySelector<HTMLButtonElement>('[data-action="'+focus+'"]')?.focus({preventScroll:true});return}
+ root.focus({preventScroll:true});
+ if(step>=80||root.getBoundingClientRect().top<80)root.scrollIntoView({behavior:'instant'});
+};
+render();
+</script>
+<style is:global>
+@media screen{#written{display:none}}
+</style>
