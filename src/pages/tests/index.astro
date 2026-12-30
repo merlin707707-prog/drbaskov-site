@@ -59,6 +59,7 @@ const groups = [
   {
     title: 'Личность и глубинные паттерны',
     tests: [
+      { href: '/tests/johnson/', name: 'Семь стилей характера по Джонсону', desc: 'Экспериментальная версия для взрослых. Отдельные оценки характера и личностного функционирования. Без диагностических заключений.', meta: '154 пункта · 25–40 минут' },
       { href: '/tests/msi-bpd/', name: 'Скрининг ПРЛ (MSI-BPD)', desc: '10 вопросов о пограничных симптомах для взрослых. Рабочий русский перевод; порог исходного исследования — ориентир для клинической оценки, не диагноз.', meta: '10 вопросов · 2–3 минуты' },
       { href: '/tests/ders16/', name: 'Регуляция эмоций (DERS-16)', desc: 'Трудности понимания и принятия чувств, контроля поведения и действий при переживаниях. Рабочий русский перевод, без диагностического порога.', meta: '16 вопросов · 3–4 минуты' },
       { href: '/tests/sapas/', name: 'Скрининг SAPAS', desc: 'Самый быстрый тест раздела: 8 вопросов «да/нет» о том, какой вы в целом по жизни. Показывает, стоит ли смотреть глубже в сторону устойчивых личностных особенностей.', meta: '8 вопросов · 1–2 минуты' },
@@ -100,7 +101,7 @@ const groups = [
     ]
   }
 ];
-const authorTests = new Set(['grief','attachment','coping','ypi','perfectionism','order-drama','dependency','self-esteem','jung','arhetip','enneagram','socionika','spiral']);
+const authorTests = new Set(['johnson','grief','attachment','coping','ypi','perfectionism','order-drama','dependency','self-esteem','jung','arhetip','enneagram','socionika','spiral']);
 const personalityTests = new Set(['bigfive','alexithymia','self-compassion','pid5','lpfs','ysq','smi']);
 function testKind(href: string) {
   const slug = href.split('/')[2];

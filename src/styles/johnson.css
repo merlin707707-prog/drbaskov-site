@@ -1,0 +1,28 @@
+.jp{max-width:860px;margin:auto;scroll-margin-top:100px;overflow-wrap:anywhere}
+.jp h2,.jp h3{margin:24px 0 14px;line-height:1.2}
+.jp h2{font-size:clamp(28px,4vw,38px)}.jp h3{font-size:26px}
+.jp p{margin:12px 0}.jp a,.jp strong,.jp summary{color:var(--gold)}
+.jp .jp-note{font-size:14px;color:var(--ink-dim)}
+.jp fieldset,.jp details,.jp-field{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px;margin:20px 0;min-width:0}
+.jp legend{font-weight:600;line-height:1.5;padding:0 6px;max-width:100%}
+.jp label,.jp button,.jp summary{cursor:pointer;min-height:44px}
+.jp label{display:flex;align-items:center;gap:8px;padding:9px;font-size:15px;line-height:1.35}
+.jp label:has(:checked),.jp label:hover{background:var(--gold-soft);border-radius:8px}
+.jp input{accent-color:var(--gold);width:18px;height:18px;flex-shrink:0;margin:0}
+.jp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr))}
+.jp button,.jp textarea{border:1px solid var(--gold);background:var(--bg-2);color:var(--ink);font:inherit;border-radius:8px;padding:10px 15px}
+.jp button[data-do=next],.jp button[data-do=begin]{background:var(--gold);color:#14161d;font-weight:600}
+.jp-buttons,.jp-row{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0;align-items:center}
+.jp-row span{margin-left:auto}.jp-row small{width:100%}
+.jp progress,.jp textarea{width:100%;accent-color:var(--gold);display:block}
+.jp progress{height:10px}.jp-warn{padding:14px;border:2px solid var(--gold)}
+.jp-print{display:none}
+@media print{
+ body:has(.jp){background:white!important;color:#111!important}
+ body:has(.jp) nav,body:has(.jp) footer,.jp button,.jp textarea,.jp .jp-review,.jp details:not([open]),.jp .jp-field:has(.jp-print:empty),.jp .jp-field .jp-note{display:none!important}
+ .jp{--ink:#111;--ink-dim:#333;--gold:#724710;--bg-2:white;font:11pt/1.35 Arial;color:#111}
+ .jp-print{display:block;white-space:pre-wrap}
+ .jp .jp-row,.jp p,.jp-field{break-inside:avoid}
+ .jp progress{print-color-adjust:exact}
+ .jp h2,.jp h3{break-after:avoid}
+}

@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/johnson.css';
+---
+<Base title="Характерологический профиль по Джонсону — Владислав Басков" description="Семь стилей характера и отдельная оценка личностного функционирования. Экспериментальный опросник для взрослых, 154 пункта." disableAnalytics>
+ <main class="wrap page-head">
+  <a class="eyebrow" href="/tests/">← Психологические тесты</a>
+  <h1 class="title">Характерологический профиль личности</h1>
+  <div id="johnson"></div>
+  <noscript>Для заполнения включите JavaScript.</noscript>
+ </main>
+</Base>
+<script>
+ import {mount} from '../../scripts/johnson.mjs';
+ mount(document.getElementById('johnson'),null);
+</script>
