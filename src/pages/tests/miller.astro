@@ -1,0 +1,235 @@
+---
+import Values from '../../components/Values.astro';
+---
+<Values title="Сортировка личных ценностей Миллера" description="Personal Values Card Sort. Разложите 100 карточек по пяти стопкам, добавьте свои ценности и составьте личный список из 5–10 приоритетов." href="/tests/vlq/" other="Жизнь в согласии с ценностями (VLQ)">
+  <p>W. R. Miller, J. C’de Baca, D. B. Matthews, P. L. Wilbourne. <a href="https://www.guilford.com/add/miller11_old/pers_val.pdf?t=1">Personal Values Card Sort</a>, Университет Нью-Мексико, редакция 2011 года. Авторы разрешают свободную адаптацию. Здесь представлен рабочий русский перевод и электронный способ сортировки.</p>
+  <p><a href="/tests/values/">Мои жизненные ценности</a> — короткая авторская колода с оценкой поступков за неделю.</p>
+</Values>
+<script>
+const cards = `Принятие другими|Чтобы меня принимали таким человеком, какой я есть
+Точность|Иметь верные представления и суждения
+Достижения|Добиваться значимых для меня результатов
+Приключения|Испытывать волнение от новых впечатлений
+Искусство|Ценить искусство или выражать себя через него
+Привлекательность|Нравиться людям внешне
+Руководство|Распоряжаться работой других людей
+Самостоятельность|Самому определять свой путь
+Красота|Замечать прекрасное вокруг
+Принадлежность|Чувствовать себя частью целого
+Забота|Заботиться о других
+Вызов|Браться за сложные задачи
+Комфорт|Жить приятно и удобно
+Преданность делу и людям|Брать на себя важные обязательства надолго
+Сострадание|Откликаться на чужие переживания и помогать
+Сложность|Принимать многогранность и противоречия жизни
+Компромисс|Идти на взаимные уступки ради соглашения
+Вклад|Оставить после себя что-то значимое для мира
+Сотрудничество|Работать вместе с другими
+Мужество|Проявлять смелость и стойкость в трудностях
+Вежливость|Быть внимательным и обходительным с людьми
+Творчество|Придумывать новые идеи и создавать новое
+Любознательность|Искать, пробовать и изучать незнакомое
+Надёжность|Быть человеком, которому доверяют и на которого рассчитывают
+Старательность|Делать всё тщательно и добросовестно
+Долг|Выполнять свои обязанности
+Экология|Жить в согласии с окружающей средой
+Острые ощущения|Наполнять жизнь волнующими событиями
+Верность|Хранить верность в отношениях
+Известность|Добиться широкой узнаваемости
+Семья|Жить в счастливой любящей семье
+Физическая форма|Поддерживать силу и тренированность тела
+Гибкость|Легко приспосабливаться к переменам
+Прощение|Уметь прощать другим их ошибки
+Свобода|Жить без излишних ограничений
+Дружба|Иметь близких друзей, с которыми можно рассчитывать на поддержку
+Веселье|Играть и развлекаться
+Щедрость|Делиться с другими тем, что у меня есть
+Искренность|Поступать в согласии со своим характером
+Божья воля|Стремиться узнать волю Бога и следовать ей
+Благодарность|Ценить полученное и испытывать признательность
+Развитие|Продолжать меняться и расти
+Здоровье|Хорошо себя чувствовать физически
+Честность|Говорить правду и поступать честно
+Надежда|Сохранять оптимизм и веру в лучшее
+Скромность|Не выставлять свои достоинства напоказ
+Юмор|Замечать смешное в себе и вокруг
+Воображение|Мечтать и видеть разные возможности
+Независимость|Обходиться без опоры на других
+Трудолюбие|Усердно и хорошо делать то, за что берусь
+Душевный покой|Ощущать внутреннее спокойствие
+Цельность|Согласовывать повседневные поступки со своими ценностями
+Интеллект|Поддерживать живость и остроту ума
+Близость|Делиться с другими сокровенными переживаниями
+Справедливость|Добиваться равного и справедливого отношения ко всем
+Знания|Получать ценные знания и пополнять их
+Лидерство|Вдохновлять и направлять других
+Досуг|Находить время расслабиться и отдохнуть
+Получать любовь|Чувствовать любовь близких ко мне
+Дарить любовь|Проявлять любовь к другим
+Мастерство|Умело справляться с повседневными делами
+Осознанность|Внимательно проживать настоящий момент
+Умеренность|Избегать крайностей и знать меру
+Моногамия|Строить близкие любовные отношения с одним партнёром
+Музыка|Наслаждаться музыкой или выражать себя через неё
+Нонконформизм|Ставить под сомнение авторитеты и принятые нормы
+Новизна|Жить разнообразно, часто менять привычное
+Поддержка|Помогать другим расти и ободрять их
+Открытость|Быть готовым к новому опыту, идеям и возможностям
+Порядок|Поддерживать организованность в жизни
+Увлечённость|Испытывать сильные чувства к людям, идеям или занятиям
+Патриотизм|Любить свою страну, служить ей и защищать её
+Удовольствие|Испытывать приятные ощущения
+Популярность|Нравиться многим людям
+Власть|Иметь возможность контролировать других
+Практичность|Руководствоваться пользой, здравым смыслом и осмотрительностью
+Обеспечение семьи|Заботиться о материальных потребностях семьи
+Защита близких|Оберегать тех, кого люблю
+Цель в жизни|Видеть смысл и направление своего пути
+Рациональность|Опираться на разум, логику и доказательства
+Реализм|Видеть вещи такими, какие они есть, и действовать сообразно обстоятельствам
+Ответственность|Принимать взвешенные решения и выполнять их
+Риск|Решаться на поступки с неопределённым исходом
+Романтика|Переживать яркую, волнующую любовь
+Безопасность|Чувствовать себя в безопасности и под защитой
+Самопринятие|Принимать себя со всеми своими особенностями
+Самоконтроль|Соблюдать дисциплину в своих действиях
+Самоуважение|Хорошо относиться к себе
+Самопознание|Глубоко и честно понимать себя
+Служение|Приносить пользу людям и помогать им
+Сексуальность|Вести активную сексуальную жизнь, которая меня удовлетворяет
+Простота|Жить просто, довольствуясь малым
+Уединение|Иметь время и место, чтобы побыть наедине с собой
+Духовность|Расти и созревать духовно
+Стабильность|Сохранять устойчивый уклад жизни
+Терпимость|Принимать и уважать тех, кто отличается от меня
+Традиции|Следовать проверенным образцам прошлого
+Добродетель|Стремиться к нравственной чистоте в поступках
+Богатство|Иметь много денег
+Мир во всём мире|Содействовать миру между людьми и народами`.split('\n').map(line=>line.split('|'));
+const groups = ['Не важно','Немного важно','Важно','Очень важно','Самое важное'];
+const root = document.querySelector<HTMLElement>('#exercise')!;
+const custom = ['','',''];
+const piles = new Map<number,number>();
+let stage = 0;
+let chosen:number[] = [];
+// Custom text is only inserted through DOM properties.
+function fillNames(){
+  root.querySelectorAll<HTMLElement>('[data-name]').forEach(node=>{
+    const i=Number(node.dataset.name);
+    node.textContent=i<100?cards[i][0]:custom[i-100].trim();
+  });
+}
+const name=(i:number)=>`<span data-name="${i}"></span>`;
+const nav=(label:string)=>`<div class="actions"><button type="button" data-do="back">Назад</button><button class="primary" data-do="next">${label}</button></div>`;
+const select=(i:number)=>`<select data-i="${i}" required><option value="">Выберите стопку</option>${groups.map((g,j)=>`<option value="${j}" ${piles.get(i)===j?'selected':''}>${j+1} · ${g}</option>`).join('')}</select>`;
+function draw(){
+  if(stage===0){
+    root.innerHTML=`<b>100 карточек · 5 стопок · около 20 минут</b>
+    <h2>Что имеет значение лично для Вас?</h2>
+    <p>Представьте, что о Вашем выборе никто не узнает. Например, Вам может быть важно получать любовь, дарить её или и то и другое. Оцените каждую карточку отдельно.</p>
+    <p>Вы увидите по десять карточек за раз. Для каждой выберите стопку от «Не важно» до «Самое важное». Размер стопок произвольный. Затем можно добавить свои слова и расставить по порядку от пяти до десяти главных ценностей.</p>
+    <p>Это упражнение для самопознания. У него нет баллов, норм или правильных ответов. Пройдите его за один раз, при обновлении страницы ответы исчезнут.</p>
+    <button class="primary" data-do="next">Разложить карточки</button>`;
+  } else if(stage<=10){
+    const from=(stage-1)*10;
+    root.innerHTML=`<b>Сортировка · ${from+1}–${from+10} из 100</b>
+    <progress max="100" aria-label="Разложено карточек"></progress>
+    <h2>Насколько это важно для Вас?</h2>
+    <form>${cards.slice(from,from+10).map(([,desc],j)=>`<label class="row"><span class="mc-copy"><strong>${name(from+j)}</strong><small>${desc}</small></span>${select(from+j)}</label>`).join('')}
+    ${nav(stage===10?'Добавить свои ценности':'Следующие 10')}</form>`;
+    progress();
+  } else if(stage===11){
+    root.innerHTML=`<b>Свои карточки · по желанию</b><h2>Чего Вам не хватило в колоде?</h2>
+    <p>Можно добавить до трёх ценностей или сразу перейти к выбору. Для каждой заполненной карточки выберите стопку. Не указывайте личные данные.</p>
+    <form>${custom.map((_,j)=>`<div class="row"><input aria-label="Своя ценность ${j+1}" maxlength="60" placeholder="Своя ценность ${j+1}" data-custom="${j}"><label>Стопка ${j+1} ${select(100+j)}</label></div>`).join('')}${nav('Перейти к выбору')}</form>`;
+    root.querySelectorAll('input').forEach((el,j)=>{el.value=custom[j];sync(j)});
+  } else if(stage===12){
+    root.innerHTML=`<h2>Выберите от 5 до 10 ценностей</h2>
+    <p>Начните с самой важной стопки. Можно раскрыть любую другую. Нажмите на карточку, чтобы добавить её в список или убрать из него.</p>
+    <div class="mc-count"><strong aria-live="polite"></strong> <button data-do="next" class="primary">К ранжированию</button></div>
+    ${[4,3,2,1,0].map(g=>{
+      const ids=[...piles.keys()].filter(i=>piles.get(i)===g);
+      return ids.length?`<details ${g===Math.max(...piles.values())?'open':''}><summary>${groups[g]} · ${ids.length}</summary>
+      <div class="options">${ids.map(i=>`<button data-pick="${i}">${name(i)}<small>${cards[i]?.[1]||'Своя карточка'}</small></button>`).join('')}</div></details>`:'';
+    }).join('')}${nav('К ранжированию')}`;
+    updateSelection();
+  } else if(stage===13){
+    root.innerHTML=`<h2>Что поставить на первое место?</h2><p>Сравните соседние карточки. Если пришлось бы выбирать между этими двумя ценностями, какую Вы поставили бы выше? Меняйте порядок стрелками.</p>
+    ${chosen.map((i,j)=>`<div class="row"><strong class="mc-rank">${j+1}. ${name(i)}</strong><div><button data-move="-1" data-pos="${j}" aria-label="Поднять позицию ${j+1}" ${j===0?'disabled':''}>↑</button> <button data-move="1" data-pos="${j}" aria-label="Опустить позицию ${j+1}" ${j===chosen.length-1?'disabled':''}>↓</button></div></div>`).join('')}${nav('Мои приоритеты')}`;
+  } else {
+    root.innerHTML=`<b>Personal Values Card Sort · ${new Date().toLocaleDateString('ru-RU')}</b><h2>Мои приоритеты</h2>
+    ${chosen.map((i,j)=>`<div class="score"><strong>${j+1}. ${name(i)}</strong><small>${cards[i]?.[1]||'Своя карточка'} · ${groups[piles.get(i)!]}</small></div>`).join('')}
+    <div class="panel"><h2>О чём стоит подумать</h2>
+    <p>Что для Вас означает «${name(chosen[0])}»? Когда это стало для Вас важным? Вспомните один поступок, в котором проявилась эта ценность.</p>
+    <p>Как «${name(chosen[1])}» сочетается с первым приоритетом? В каких ситуациях им трудно следовать одновременно?</p>
+    <p>Что Вы могли бы сделать на этой неделе, чтобы уделить одной из выбранных ценностей больше внимания?</p></div>
+    <small>W. R. Miller и соавт., 2011. Рабочий русский перевод. Порядок отражает Ваш выбор на момент сортировки.</small>
+    <div class="actions"><button class="primary" data-do="print">Печать / Сохранить PDF</button><button data-do="back">Изменить порядок</button><button data-do="reset">Начать заново</button></div>`;
+  }
+  fillNames();
+  const form=root.querySelector('form');
+  if(form)form.onsubmit=e=>{e.preventDefault();change(1)};
+}
+function progress(){
+  root.querySelector('progress')!.value=[...piles.keys()].filter(i=>i<100).length;
+}
+function sync(j:number){
+  const el=root.querySelector<HTMLSelectElement>(`[data-i="${100+j}"]`)!;
+  el.disabled=!custom[j].trim();
+  if(el.disabled){el.value='';piles.delete(100+j);chosen=chosen.filter(i=>i!==100+j)}
+}
+function updateSelection(){
+  root.querySelector('.mc-count strong')!.textContent='Выбрано '+chosen.length+' из 10';
+  root.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach(b=>{
+    const selected=chosen.includes(Number(b.dataset.pick));
+    b.setAttribute('aria-pressed',String(selected));b.disabled=!selected&&chosen.length>=10;
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-do="next"]').forEach(b=>b.disabled=chosen.length<5);
+}
+function change(delta:number){
+  stage+=delta;draw();root.focus({preventScroll:true});root.scrollIntoView({behavior:'instant'});
+}
+root.oninput=e=>{
+  const el=e.target;
+  if(el instanceof HTMLInputElement){const j=Number(el.dataset.custom);custom[j]=el.value;sync(j)}
+};
+root.onchange=e=>{
+  const el=e.target;
+  if(!(el instanceof HTMLSelectElement))return;
+  const i=Number(el.dataset.i);
+  if(el.value==='')piles.delete(i);else piles.set(i,Number(el.value));
+  if(stage<=10)progress();
+};
+root.onclick=e=>{
+  const b=(e.target as Element).closest('button');if(!b)return;
+  const d=b.dataset;
+  if(d.pick!==undefined){
+    const i=Number(d.pick);
+    if(chosen.includes(i))chosen=chosen.filter(n=>n!==i);else if(chosen.length<10)chosen.push(i);
+    updateSelection();return;
+  }
+  if(d.move){
+    const j=Number(d.pos),k=j+Number(d.move);
+    [chosen[j],chosen[k]]=[chosen[k],chosen[j]];draw();
+    root.querySelector<HTMLButtonElement>(`[data-pos="${k}"]:enabled`)?.focus();return;
+  }
+  if(d.do==='back')change(-1);
+  if(d.do==='next'&&!b.form)change(1);
+  if(d.do==='print')window.print();
+  if(d.do==='reset'&&confirm('Очистить все карточки и начать заново?')){
+    chosen=[];piles.clear();custom.fill('');change(-stage);
+  }
+};
+draw();
+</script>
+<style is:global>
+.values .mc-copy{flex:1 1 270px}
+.values .mc-copy small,.values [data-pick] small{display:block}
+.values [data-pick]:hover:enabled small,.values [data-pick][aria-pressed=true] small{color:inherit}
+.values .mc-count{position:sticky;top:68px;z-index:2;background:var(--bg);padding:10px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.values details summary{cursor:pointer;padding:15px 0;color:var(--gold)}
+.values [data-pick]{scroll-margin-top:200px}
+.values [data-name]{overflow-wrap:anywhere}
+.values .mc-rank{flex:1;min-width:0}
+.values [data-custom]{border:1px solid var(--gold);border-radius:8px;color:var(--ink);background:var(--bg-2);font:inherit;padding:10px;max-width:100%}
+</style>
